@@ -6,6 +6,8 @@ covering $451.8m of revenue across 5.3 million users.
 Built with Python, DuckDB and Power BI. The raw data is a flat event log with no order IDs, no
 customer table and no product table — the dimensional model was derived from it.
 
+[Project brief](docs/project_brief.md) · [Decision log](docs/decision_log.md) · [Power BI model](docs/model_documentation.md) · [Which table answers which question](docs/question_traceability.md)
+
 ---
 
 ## Headline findings
@@ -172,7 +174,7 @@ Cohort logic built in DAX rather than pre-computed, using a disconnected period-
 joined — the two tables are bridged by the measure. The blank lower-right region is elapsed time
 that does not exist, not missing data.
 
-Full model reference: [`powerBI/model_documentation.md`](powerBI/model_documentation.md)
+Full model reference: [`docs/model_documentation.md`](docs/model_documentation.md)
 
 ---
 
@@ -188,18 +190,19 @@ docs/
   project_brief.md          the ten questions, and which were revised after checking the data
   question_traceability.md  which table answers which question, and why
   decision_log.md           every decision, why, and what it cost
+  model_documentation.md    Power BI tables, grains, relationships, measures, limitations
   screenshots/              report pages
   *.png                     analysis charts
 powerBI/
-  ecommerce_analytics.pbix
-  model_documentation.md    tables, grains, relationships, measures, limitations
+  ecommerce_analytics.pbix  the four-page report
+requirements.txt            Python packages
 ```
 
-**`docs/decision_log.md` is the substantive document.** It records every modelling decision with
+**[`docs/decision_log.md`](docs/decision_log.md) is the substantive document.** It records every modelling decision with
 the alternatives rejected and the measured impact of each, the data-quality findings, and the
 full analysis write-ups.
 
-**`docs/question_traceability.md`** records the exercise of mapping each question to the grain it
+**[`docs/question_traceability.md`](docs/question_traceability.md)** records the exercise of mapping each question to the grain it
 requires *before* building — which found three gaps in a model that had already been partly
 built.
 
@@ -211,9 +214,9 @@ Data is not included — it is 15 GB and excluded from version control.
 
 1. Download `2019-Oct.csv` and `2019-Nov.csv` from
    [the REES46 dataset on Kaggle](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store)
-2. Place both in `data/`
-3. `pip install pandas duckdb matplotlib scipy jupyter`
-4. Run the notebooks in order
+2. Create a `data/` folder in the repository root and place both files in it
+3. `pip install -r requirements.txt`
+4. Run the notebooks in `Notebooks/` in order
 
 Expect the modelling notebook to take a while — several steps process the full 110 million rows,
 and one required splitting into disk-backed stages to stay within memory.
